@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">📋 Lista</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quem-somos.html">Quem Somos</a></li>
+        <li><a href="contato.html">Email</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Login</h1>
+    <form onsubmit="return verificarLogin(event)">
+      <label for="usuario">Usuário:</label><br />
+      <input type="text" id="usuario" required /><br /><br />
+
+      <label for="senha">Senha:</label><br />
+      <input type="password" id="senha" required /><br /><br />
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p id="mensagemLogin" style="margin-top: 25px;"></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Minha Lista. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function verificarLogin(event) {
+      event.preventDefault();
+      const usuario = document.getElementById("usuario").value;
+      const senha = document.getElementById("senha").value;
+      const msg = document.getElementById("mensagemLogin");
+
+      if (usuario === "admin" && senha === "1234") {
+        msg.textContent = "Login bem-sucedido!";
+        msg.style.color = "green";
+      } else {
+        msg.textContent = "Usuário ou senha incorretos.";
+        msg.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contato</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">📋 Lista</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quem-somos.html">Quem Somos</a></li>
+        <li><a href="contato.html">Email</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Contato</h1>
+    <form onsubmit="return enviarMensagem(event)">
+      <label for="email">Seu email:</label><br />
+      <input type="email" id="email" required /><br /><br />
+
+      <label for="mensagem">Mensagem:</label><br />
+      <textarea id="mensagem" rows="5" required></textarea><br /><br />
+
+      <button type="submit">Enviar</button>
+      <p id="mensagemEnviada" style="margin-top: 20px; color: green;"></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Minha Lista. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function enviarMensagem(event) {
+      event.preventDefault();
+      document.getElementById("mensagemEnviada").textContent = "Mensagem enviada com sucesso!";
+      document.getElementById("email").value = "";
+      document.getElementById("mensagem").value = "";
+      return false;
+    }
+  </script>
+</body>
+</html>
